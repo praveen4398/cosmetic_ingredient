@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingredient Inspector - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #001233;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(0, 18, 51, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(2, 150, 249, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #0296f9 0%, #015eff 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(2, 150, 249, 0.3);
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(2, 150, 249, 0.1);
+        }
+
+        .card h2 {
+            color: #010961;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .upload-area {
+            border: 3px dashed #010961;
+            border-radius: 15px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8f9ff;
+        }
+
+        .upload-area:hover {
+            background: #f0f2ff;
+            border-color: #000820;
+        }
+
+        .upload-area.dragover {
+            background: #e8ebff;
+            border-color: #000820;
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .upload-area p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #010961 0%, #010961 100%);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #010961;
+        }
+
+        .result-container {
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-header {
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .result-safe {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .result-unsafe {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .ingredient-list {
+            list-style: none;
+        }
+
+        .ingredient-item {
+            background: #fff3cd;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .ingredient-name {
+            font-weight: 600;
+            color: #721c24;
+            margin-bottom: 0.5rem;
+            text-transform: capitalize;
+        }
+
+        .ingredient-effects {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .history-section {
+            margin-top: 2rem;
+        }
+
+        .history-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .tab {
+            padding: 0.8rem 1.5rem;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #010961 0%, #010961 100%);
+            color: white;
+        }
+
+        .history-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            border-radius: 10px;
+            border-left: 4px solid #010961;
+        }
+
+        .history-item.unsafe {
+            border-left-color: #ff6b6b;
+        }
+
+        .history-time {
+            font-size: 0.85rem;
+            color: #999;
+            margin-top: 0.5rem;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #010961;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .search-result {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-result.safe {
+            border-left: 4px solid #28a745;
+        }
+
+        .search-result.unsafe {
+            border-left: 4px solid #dc3545;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">🔬</div>
+            Ingredient Inspector
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-grid">
+            <!-- Left Column - Image Upload -->
+            <div>
+                <div class="card">
+                    <h2>📸 Upload Product Image</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📤</div>
+                        <p>Drag and drop an image here or click to browse</p>
+                        <p style="font-size: 0.9rem; color: #999;">Supported formats: JPG, PNG, BMP</p>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                    </div>
+
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p>Analyzing ingredients...</p>
+                    </div>
+
+                    <div class="result-container" id="resultContainer">
+                        <div class="result-header" id="resultHeader"></div>
+                        <img id="imagePreview" class="image-preview" style="display: none;">
+                        <div id="ingredientsList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Search -->
+            <div>
+                <div class="card">
+                    <h2>🔍 Search Ingredient</h2>
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="searchInput" placeholder="Enter ingredient name...">
+                        <button class="btn" onclick="searchIngredient()">Search</button>
+                    </div>
+                    <div id="searchResult"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div class="card history-section">
+            <h2>📊 History</h2>
+            <div class="history-tabs">
+                <button class="tab active" onclick="showHistory('search')">Search History</button>
+                <button class="tab" onclick="showHistory('image')">Image History</button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentHistoryType = 'search';
+
+        // File upload handling
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        async function handleFile(file) {
+            const formData = new FormData();
+            formData.append('image', file);
+
+            document.getElementById('loading').classList.add('show');
+            document.getElementById('resultContainer').classList.remove('show');
+
+            try {
+                const response = await fetch('/api/analyze-image', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                document.getElementById('loading').classList.remove('show');
+
+                if (data.success) {
+                    displayResults(data);
+                    loadHistory('image');
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (error) {
+                document.getElementById('loading').classList.remove('show');
+                alert('Error analyzing image: ' + error.message);
+            }
+        }
+
+        function displayResults(data) {
+            const resultContainer = document.getElementById('resultContainer');
+            const resultHeader = document.getElementById('resultHeader');
+            const imagePreview = document.getElementById('imagePreview');
+            const ingredientsList = document.getElementById('ingredientsList');
+
+            resultContainer.classList.add('show');
+
+            if (data.is_safe) {
+                resultHeader.className = 'result-header result-safe';
+                resultHeader.innerHTML = '✅ This Product is SAFE to Use';
+                ingredientsList.innerHTML = '<p style="color: #28a745; font-weight: 600;">No harmful ingredients detected!</p>';
+            } else {
+                resultHeader.className = 'result-header result-unsafe';
+                resultHeader.innerHTML = '⚠️ WARNING: This Product Contains UNSAFE Ingredients';
+                
+                let html = '<ul class="ingredient-list">';
+                data.unsafe_ingredients.forEach(ingredient => {
+                    html += `
+                        <li class="ingredient-item">
+                            <div class="ingredient-name">${ingredient.name}</div>
+                            <div class="ingredient-effects">${ingredient.side_effects}</div>
+                        </li>
+                    `;
+                });
+                html += '</ul>';
+                ingredientsList.innerHTML = html;
+            }
+
+            imagePreview.src = 'data:image/jpeg;base64,' + data.highlighted_image;
+            imagePreview.style.display = 'block';
+        }
+
+        async function searchIngredient() {
+            const searchInput = document.getElementById('searchInput');
+            const searchResult = document.getElementById('searchResult');
+            const ingredient = searchInput.value.trim();
+
+            if (!ingredient) {
+                alert('Please enter an ingredient name');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/search-ingredient', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ ingredient })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    const safetyClass = data.is_safe ? 'safe' : 'unsafe';
+                    const safetyIcon = data.is_safe ? '✅' : '⚠️';
+                    const safetyText = data.is_safe ? 'SAFE' : 'UNSAFE';
+
+                    searchResult.innerHTML = `
+                        <div class="search-result ${safetyClass}">
+                            <h3 style="margin-bottom: 1rem;">${safetyIcon} ${data.ingredient.toUpperCase()} - ${safetyText}</h3>
+                            <p>${data.side_effects}</p>
+                        </div>
+                    `;
+
+                    loadHistory('search');
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (error) {
+                alert('Error searching ingredient: ' + error.message);
+            }
+        }
+
+        // Allow Enter key to search
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchIngredient();
+            }
+        });
+
+        async function showHistory(type) {
+            currentHistoryType = type;
+            
+            // Update tab styling
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            loadHistory(type);
+        }
+
+        async function loadHistory(type) {
+            const historyList = document.getElementById('historyList');
+            const endpoint = type === 'search' ? '/api/search-history' : '/api/image-history';
+
+            try {
+                const response = await fetch(endpoint);
+                const data = await response.json();
+
+                if (data.success) {
+                    if (data.history.length === 0) {
+                        historyList.innerHTML = '<p style="text-align: center; color: #999;">No history yet</p>';
+                        return;
+                    }
+
+                    let html = '';
+                    data.history.forEach(item => {
+                        if (type === 'search') {
+                            const safetyClass = item.is_safe ? '' : 'unsafe';
+                            const safetyIcon = item.is_safe ? '✅' : '⚠️';
+                            html += `
+                                <div class="history-item ${safetyClass}">
+                                    <strong>${safetyIcon} ${item.ingredient}</strong>
+                                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">${item.side_effects}</p>
+                                    <div class="history-time">${new Date(item.timestamp).toLocaleString()}</div>
+                                </div>
+                            `;
+                        } else {
+                            const safetyClass = item.result === 'SAFE' ? '' : 'unsafe';
+                            const safetyIcon = item.result === 'SAFE' ? '✅' : '⚠️';
+                            const ingredients = item.unsafe_ingredients.length > 0 
+                                ? item.unsafe_ingredients.join(', ') 
+                                : 'No harmful ingredients';
+                            html += `
+                                <div class="history-item ${safetyClass}">
+                                    <strong>${safetyIcon} ${item.filename}</strong>
+                                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">${ingredients}</p>
+                                    <div class="history-time">${new Date(item.timestamp).toLocaleString()}</div>
+                                </div>
+                            `;
+                        }
+                    });
+                    historyList.innerHTML = html;
+                }
+            } catch (error) {
+                console.error('Error loading history:', error);
+            }
+        }
+
+        // Load search history on page load
+        loadHistory('search');
+    </script>
+</body>
+</html>

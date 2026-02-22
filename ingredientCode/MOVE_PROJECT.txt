@@ -1,0 +1,39 @@
+IMPORTANT: Your project path is too long for Windows!
+
+Current path length causes DLL load errors with scikit-learn.
+
+SOLUTION - Move the project to a shorter path:
+
+Option 1 (Recommended):
+=======================
+1. Copy the entire "Ingredient Inspector" folder
+2. Paste it to: C:\IngredientInspector\
+3. Navigate to the new location
+4. Run: setup_and_run.bat
+
+Option 2:
+=========
+1. Copy to: C:\Users\sasid\Desktop\IngredientInspector\
+2. Navigate to the new location
+3. Run: setup_and_run.bat
+
+Option 3:
+=========
+1. Copy to: C:\Projects\IngredientInspector\
+2. Navigate to the new location
+3. Run: setup_and_run.bat
+
+STEPS TO MOVE:
+==============
+1. Open File Explorer
+2. Navigate to current location
+3. Copy the "Ingredient Inspector" folder
+4. Paste to C:\ (or C:\Projects\)
+5. Rename to "IngredientInspector" (no spaces)
+6. Open Command Prompt in new location
+7. Run: setup_and_run.bat
+
+The new path should be under 100 characters total.
+
+Current path: ~200+ characters (TOO LONG!)
+Target path: ~30-50 characters (GOOD!)
