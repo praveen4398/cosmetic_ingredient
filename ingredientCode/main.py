@@ -14,7 +14,7 @@ import google.generativeai as genai
 import requests
 import io
 
-genai.configure(api_key='AIzaSyCmR90cZo1yXnhxRWNUsEsQRgNK3X2zNoM')
+genai.configure(api_key=YOUR_GEN_AI_KEY_HERE)
 
 # Initialize the generative model
 model = genai.GenerativeModel('gemini-2.0-flash-exp')
