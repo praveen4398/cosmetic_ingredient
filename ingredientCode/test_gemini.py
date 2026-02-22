@@ -5,7 +5,7 @@ import requests
 import json
 
 # Configure API
-GEMINI_API_KEY = 'AIzaSyA42k-BenBhgrmQeEjLfyPP8vToblv6QJI'
+GEMINI_API_KEY = 'YOUR_GEMINI_API_KEY_HERE'
 
 def test_ingredient_search(ingredient_name):
     """Test searching for an ingredient and getting side effects"""
